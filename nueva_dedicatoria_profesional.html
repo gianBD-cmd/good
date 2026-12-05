@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para alguien muy especial</title>
+  <style>
+    :root {
+      --bg-1: #140f1f;
+      --bg-2: #23152f;
+      --bg-3: #3a2146;
+      --accent: #f3c7d9;
+      --accent-2: #f8e7c8;
+      --text: #f8f2f5;
+      --muted: #d8c8d0;
+      --card: rgba(255,255,255,0.09);
+      --border: rgba(255,255,255,0.18);
+      --shadow: 0 10px 35px rgba(0,0,0,.28);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 192, 203, 0.10), transparent 20%),
+        radial-gradient(circle at 90% 10%, rgba(255, 245, 200, 0.10), transparent 24%),
+        radial-gradient(circle at 50% 90%, rgba(255, 170, 190, 0.08), transparent 20%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .stars, .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255,255,255,.85);
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.8); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 192, 203, .25));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: .95; }
+      100% { transform: translateY(-115vh) translateX(30px) rotate(20deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 30px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      min-height: 92vh;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -100px -100px auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,220,185,.22), transparent 70%);
+      filter: blur(10px);
+    }
+
+    .top-badge {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--accent-2);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: .95;
+      margin: 0 0 18px;
+      max-width: 800px;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, #f7d9e4, #f8e7c8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      transition: .25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f3c7d9, #f8e7c8);
+      color: #2b1c2f;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(243,199,217,.22);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px) scale(1.01); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,.12); }
+
+    .hero-note {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-2);
+    }
+
+    section {
+      margin-top: 24px;
+      padding: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      margin: 0 0 10px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.02rem;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .timeline-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      transition: .25s ease;
+    }
+
+    .timeline-card:hover { transform: translateY(-4px); }
+
+    .timeline-step {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f3c7d9, #f8e7c8);
+      color: #291b2a;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .letter {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .letter-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .letter-tag {
+      color: var(--accent-2);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: .8rem;
+    }
+
+    .hidden-message {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px dashed rgba(255,255,255,.18);
+      display: none;
+      animation: fadeIn .8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100%;
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1.85;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      border-radius: 22px;
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+
+    .photo-card:hover img { transform: scale(1.06); }
+
+    .photo-card::after {
+      content: "Ver";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(18,18,18,.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: .86rem;
+    }
+
+    .music-panel {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      margin-top: 16px;
+    }
+
+    .music-info h3, .closing h2 { margin: 0 0 8px; }
+    .music-info p { margin: 0; color: var(--muted); }
+
+    .control-btn {
+      min-width: 160px;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 34px 24px;
+    }
+
+    .closing p {
+      max-width: 740px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .signature {
+      margin-top: 18px;
+      color: var(--accent-2);
+      font-size: 1.05rem;
+      letter-spacing: .05em;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      position: relative;
+      width: min(820px, 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-content img {
+      width: 100%;
+      display: block;
+      max-height: 82vh;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0,0,0,.45);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 0 8px;
+      color: rgba(255,255,255,.55);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-note,
+      .timeline,
+      .letter-wrap,
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .letter-wrap { align-items: stretch; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 18px, 100%); }
+      .hero, section { padding: 22px 18px; }
+      .hero-note,
+      .timeline,
+      .letter-wrap,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .subtitle { line-height: 1.75; }
+      .btn { width: 100%; }
+      .hero-actions { width: 100%; }
+      .control-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <header class="hero glass">
+      <span class="top-badge">una sorpresa hecha con cariño</span>
+      <h1><span class="gradient-text">Hay personas</span><br>que en poco tiempo<br>se vuelven muy especiales.</h1>
+      <p class="subtitle">
+        Tal vez no llevamos tanto, pero fuiste ganándote un espacio muy bonito en mi vida.
+        Quise hacerte algo diferente, elegante y sincero, para que sepas que me encantas,
+        me importas y que realmente disfruto cada momento contigo.
+      </p>
+      <div class="hero-actions">
+        <a href="#carta" class="btn btn-primary">Abrir la sorpresa ✨</a>
+        <button class="btn btn-secondary" id="musicToggleTop">Poner música ♫</button>
+      </div>
+
+      <div class="hero-note">
+        <div class="mini-card">
+          <strong>Lo que más me gusta</strong>
+          Tu forma de ser, tu esencia y la paz que transmites.
+        </div>
+        <div class="mini-card">
+          <strong>Lo que quiero decirte</strong>
+          Que me gustas y quiero seguir conociéndote mucho más.
+        </div>
+        <div class="mini-card">
+          <strong>Lo que deseo</strong>
+          Que esta sorpresa te saque una sonrisa muy bonita.
+        </div>
+      </div>
+    </header>
+
+    <section class="glass">
+      <h2 class="section-title">Lo que has significado en tan poco tiempo</h2>
+      <p class="section-text">
+        A veces las personas llegan poco a poco, sin hacer ruido, y terminan dejando una huella enorme.
+        Contigo sentí algo así. No fue necesario conocerte durante años para notar que tienes algo especial.
+        Con tu forma de hablar, tu ternura y la manera en que haces sentir, fuiste ganándote un lugar importante.
+      </p>
+      <div class="timeline">
+        <div class="timeline-card">
+          <span class="timeline-step">1</span>
+          <h3>Empezamos a hablar</h3>
+          <p class="section-text">Todo comenzó de manera sencilla, pero desde ahí supe que había algo distinto en ti.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step">2</span>
+          <h3>Empezaste a importarme</h3>
+          <p class="section-text">Sin darme cuenta, empecé a esperar tus mensajes y a disfrutar mucho tu presencia.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step">3</span>
+          <h3>Hoy quería sorprenderte</h3>
+          <p class="section-text">Por eso hice esta página: para decirte de una forma linda cuánto me estás llegando.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass letter" id="carta">
+      <div class="letter-wrap">
+        <div class="letter-card">
+          <div class="letter-tag">una carta para ti</div>
+          <h2 class="section-title">Lo que quería decirte</h2>
+          <p class="section-text">
+            Me gusta la manera en que me haces sentir. Me gusta conocerte, descubrir detalles de ti,
+            escucharte y darme cuenta de que, en poco tiempo, ya te convertiste en alguien muy especial para mí.
+          </p>
+          <p class="section-text">
+            No quiero correr ni llenar esto de palabras exageradas; prefiero decirte algo real:
+            <strong>me gustas, te quiero y me ilusiona seguir construyendo momentos bonitos contigo.</strong>
+          </p>
+          <button class="btn btn-primary" id="revealBtn">Leer mensaje especial 💌</button>
+
+          <div class="hidden-message" id="hiddenMessage">
+            <p class="section-text" style="margin-top:0;">
+              Si hoy hice todo esto, es porque vales la pena. Porque me nace cuidarte, hacerte sonreír
+              y demostrarte que detrás de cada detalle hay cariño de verdad. Gracias por llegar a mi vida,
+              incluso en tan poco tiempo, y hacer que todo se sienta tan bonito.
+            </p>
+            <p class="section-text" style="margin-bottom:0;">
+              Ojalá esta sorpresa te guste tanto como a mí me gustó pensarla para ti. 💖
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          “No hace falta mucho tiempo para darse cuenta de que alguien vale muchísimo.”
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2 class="section-title">Algunos momentos bonitos</h2>
+      <p class="section-text">
+        Aquí puedes poner algunas fotos que te gusten. Puedes usar fotos juntos, recuerdos bonitos
+        o imágenes que te recuerden a ella. Toca cualquier imagen para verla más grande.
+      </p>
+      <div class="gallery-grid">
+        <div class="photo-card" data-img="foto1.jpg"><img src="foto1.jpg" alt="Foto 1"></div>
+        <div class="photo-card" data-img="foto2.jpg"><img src="foto2.jpg" alt="Foto 2"></div>
+        <div class="photo-card" data-img="foto3.jpg"><img src="foto3.jpg" alt="Foto 3"></div>
+        <div class="photo-card" data-img="foto4.jpg"><img src="foto4.jpg" alt="Foto 4"></div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2 class="section-title">Nuestra canción</h2>
+      <div class="music-panel">
+        <div class="music-info">
+          <h3>Una canción para acompañar esta sorpresa</h3>
+          <p>Cuando presiones el botón, sonará tu archivo <strong>musica.mp3</strong>.</p>
+        </div>
+        <button class="btn btn-primary control-btn" id="musicToggleBottom">Reproducir música ♫</button>
+      </div>
+      <audio id="bgMusic" src="musica.mp3" loop></audio>
+    </section>
+
+    <section class="glass closing">
+      <h2 class="section-title">Para terminar...</h2>
+      <p>
+        No sé exactamente hasta dónde nos lleve la vida, pero sí sé que me alegra mucho haberte conocido.
+        Y si algo quiero que te quede claro después de ver esto, es que eres alguien que ya significa bastante para mí.
+        Gracias por inspirarme a hacer algo tan bonito para ti.
+      </p>
+      <div class="signature">Con cariño, de alguien que te quiere mucho ♡</div>
+    </section>
+
+    <footer>
+      Hecho con cariño para alguien muy especial.
+    </footer>
+  </div>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">✕</button>
+      <img src="" alt="Vista previa" id="modalImage">
+    </div>
+  </div>
+
+  <script>
+    const stars = document.getElementById('stars');
+    const hearts = document.getElementById('hearts');
+    const hiddenMessage = document.getElementById('hiddenMessage');
+    const revealBtn = document.getElementById('revealBtn');
+    const music = document.getElementById('bgMusic');
+    const musicToggleTop = document.getElementById('musicToggleTop');
+    const musicToggleBottom = document.getElementById('musicToggleBottom');
+    const modal = document.getElementById('photoModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeModal = document.getElementById('closeModal');
+
+    function createStars() {
+      for (let i = 0; i < 80; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        star.style.opacity = Math.random().toFixed(2);
+        stars.appendChild(star);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = Math.random() > 0.5 ? '❤' : '✦';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+      heart.style.color = Math.random() > 0.45 ? '#f3c7d9' : '#f8e7c8';
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    function burstHearts(amount = 16) {
+      for (let i = 0; i < amount; i++) {
+        setTimeout(createHeart, i * 120);
+      }
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(() => {
+          musicToggleTop.textContent = 'Pausar música ♫';
+          musicToggleBottom.textContent = 'Pausar música ♫';
+        }).catch(() => {
+          alert('No se pudo reproducir la música. Verifica que el archivo se llame exactamente musica.mp3');
+        });
+      } else {
+        music.pause();
+        musicToggleTop.textContent = 'Poner música ♫';
+        musicToggleBottom.textContent = 'Reproducir música ♫';
+      }
+    }
+
+    revealBtn.addEventListener('click', () => {
+      hiddenMessage.style.display = 'block';
+      hiddenMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      burstHearts(22);
+      if (music.paused) {
+        music.play().then(() => {
+          musicToggleTop.textContent = 'Pausar música ♫';
+          musicToggleBottom.textContent = 'Pausar música ♫';
+        }).catch(() => {});
+      }
+    });
+
+    musicToggleTop.addEventListener('click', toggleMusic);
+    musicToggleBottom.addEventListener('click', toggleMusic);
+
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.getAttribute('data-img');
+        modalImage.src = img;
+        modal.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    createStars();
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
